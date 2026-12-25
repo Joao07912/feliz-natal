@@ -29,9 +29,9 @@ const HIST = (() => {
   // ---------- objetivo ----------
   H.objetivo = () => {
     if (!H.f.bilhete) return 'Ler o bilhete no chão do quarto';
-    if (!H.tem('casa')) return 'Ache as coisas do João pela casa (' + H.itens.length + '/5)';
+    if (!H.tem('casa')) return 'Ache as coisas do João pela casa' + H.itens.length + '/5)';
     if (H.f.kitty === 'carregando') return 'Leve a Hello Kitty pro seu quarto';
-    if (H.f.kuromi === 'carregando' && H.tem('roda')) return 'Leve a Kuromi pra sua cama antes do rodeio';
+    if (H.f.kuromi === 'carregando' && H.tem('roda')) return 'Leve a Jade pra sua cama antes do rodeio';
     if (H.f.final) return 'Feliz Natal ♥';
     if (H.tem('rodeio')) return 'Volte pra casa. Alguém tá te esperando';
     const falta = CONTEUDO.memorias.filter(m => !H.tem(m.id)).map(m => m.id);
@@ -52,8 +52,8 @@ const HIST = (() => {
     if (id === 'casa' && H.f.kitty === 'carregando') setTimeout(() => UI.falas(['L: Cheguei! Agora é só levar ela pro quarto.']), 500);
     if (id === 'casa' && H.finalPronto()) setTimeout(() => H.finalCasa(), 700);
     if (id === 'vila' && !H.f.vilaVista) { H.f.vilaVista = true; setTimeout(() => UI.falas(['L: A cidade tá toda enfeitada...', 'L: Lembranças nossas escondidas por aí. Por onde eu começo?', 'L: O Papai Noel da praça sempre sabe de tudo. Vou perguntar pra ele.']), 400); }
-    if (id === 'parque' && !H.f.parqueVisto) { H.f.parqueVisto = true; setTimeout(() => UI.falas(['L: O parque!', 'L: O lugar onde ele foi mais corajoso e mais medroso. Ao mesmo tempo.']), 400); }
-    if (id === 'rodeio' && !H.f.rodeioVisto) { H.f.rodeioVisto = true; setTimeout(() => UI.falas(['L: O rodeio... a gente virou a noite aqui.', 'L: Ele reclamou de sono por três dias.']), 400); }
+    if (id === 'parque' && !H.f.parqueVisto) { H.f.parqueVisto = true; setTimeout(() => UI.falas(['L: O parque!', 'L: Lembro de quando quase infartei o João nos brinquedos aqui ']), 400); }
+    if (id === 'rodeio' && !H.f.rodeioVisto) { H.f.rodeioVisto = true; setTimeout(() => UI.falas(['L: A gente virou a noite aqui no rodeio na última vez', 'L: Ele pareceu um zumbi de tanto sono dps kkkk']), 400); }
   };
   H.update = dt => { if (MUNDO.M) UI.objetivo(H.objetivo()); };
 
@@ -97,26 +97,26 @@ const HIST = (() => {
   H.lerBilhete = () => {
     H.f.bilhete = true; AUDIO.sfx('pega');
     UI.falas([
-      { nome: 'Bilhete', cor: '#c4504a', t: 'Bom dia, amor! Saí rapidinho pra resolver umas coisas de Natal.' },
-      { nome: 'Bilhete', cor: '#c4504a', t: 'Escondi ' + CONTEUDO.memorias.length + ' lembranças nossas pela cidade. Acha todas e volta pra casa, que eu tenho uma surpresa.' },
-      { nome: 'Bilhete', cor: '#c4504a', t: 'Dica: começa por aqui mesmo. Você sabe que eu deixo minhas coisas espalhadas pela sua casa inteira. — João ♥' },
-      'L: Pela MINHA casa, né, João... a casa que você "não mora".'
+      { nome: 'Bilhete', cor: '#c4504a', t: 'Bom dia, amor! Saí rapidinho pra resolver umas coisas.' },
+      { nome: 'Bilhete', cor: '#c4504a', t: 'Escondi ' + CONTEUDO.memorias.length + ' umas lembranças nossas pela cidade. Acha todas e volta pra casa, que eu tenho uma surpresa.' },
+      { nome: 'Bilhete', cor: '#c4504a', t: 'Antes de começar, pode me ajudar a pegar umas coisas q deixei jogadas na nossa casa? Perdão kkk — João ♥' },
+      'L: Pela MINHA casa, né, João... se bem q vc vem 67 vezes na semana ent ja nem sei mais kkkk'
     ], null, () => { UI.objetivo(H.objetivo()); UI.banner('Ache as 5 coisas do João', 'pela casa toda', 3); H.salvar(); });
   };
-  H.falaCama = () => kuromiEmCasa() ? ['A Kuromi sentadinha no travesseiro.', 'L: Guardando o meu lado da cama até eu voltar.'] : H.f.bilhete ? ['A cama.', 'O lado esquerdo tem o formato exato do João. Ele "não mora aqui".'] : ['A cama ainda tá quentinha.'];
-  H.falaEspelho = () => ['L: Cabelo de quem acabou de acordar.', 'L: ...ele ia dizer que eu tô linda mesmo assim. Bobo.'];
+  H.falaCama = () => kuromiEmCasa() ? ['A Jade sentadinha no travesseiro.', 'L: Guardando o meu lado da cama até eu voltar.'] : H.f.bilhete ? ['A cama.', 'O lado esquerdo tem o formato exato do João. Já tomou posse da cama já.'] : ['A cama ainda tá quentinha.'];
+  H.falaEspelho = () => ['L: Cabelo de quem acabou de acordar.', 'L: ...e ele ainda ia dizer que eu tô linda mesmo assim. Bobo.'];
 
   // ---------- casa: coisas do João ----------
   const FALA_ITEM = {
-    escova: ['L: Uma escova de dentes azul. Na MINHA pia.', 'L: Tem até lugar fixo no copinho.'],
-    chinelo: ['L: O tênis dele... do lado da minha cama.', 'L: De quem tira o tênis porque chegou pra ficar.'],
+    escova: ['L: Uma escova dele. Na MINHA pia.', 'L: Tem até lugar separado pra ele já.'],
+    chinelo: ['L: O tênis dele... deixou jogado de novo...', 'L: Toda vez isso kkkk'],
     carregador: ['L: O carregador dele. Na mesinha do MEU lado da cama.'],
-    moletom: ['L: O moletom dele pendurado no meu guarda-roupa. Entre as minhas roupas.', 'L: ...ainda tem o cheirinho dele.'],
-    caneca: ['L: O copo preto de borda verde "dele". Na minha cozinha. Na minha mesa.']
+    moletom: ['L: O moletom dele pendurado no meu guarda-roupa. Esse fui eu que roubei mesmo kkkk', 'L: ...vou devolver n kkkk'],
+    caneca: ['L: O copo q ele ganhou no INATEL, roubei pra mim kkkkk']
   };
   H.achar = id => {
     if (!H.f.bilhete) { UI.falas(['L: Isso é do João... Melhor ler aquele bilhete primeiro.']); return; }
-    if (id === 'moletom' && H.temItem('moletom')) { UI.falas(['O guarda-roupa. Metade das roupas são dela. A outra metade... dele, pelo visto.']); return; }
+    if (id === 'moletom' && H.temItem('moletom')) { UI.falas(['O guarda-roupa. Metade das roupas são dela. E um pijama dele, claro kkkk']); return; }
     if (H.temItem(id)) return;
     H.itens.push(id); AUDIO.sfx('pega');
     const it = (MAPAS.casa.itens || []).find(i => i.id === id);
@@ -124,7 +124,7 @@ const HIST = (() => {
     UI.falas(FALA_ITEM[id], null, () => {
       UI.objetivo(H.objetivo());
       if (ITENS_CASA.every(i => H.temItem(i))) {
-        UI.falas(['L: Escova, tênis, carregador, moletom, copo...', 'L: Esse menino MORA aqui e eu nem fui avisada.', 'L: ...mas eu gosto.'], null, () => H.ganhar('casa'));
+        UI.falas(['L: Escova, tênis, carregador, moletom, copo...', 'L: Ele ta morando mais aqui do q lá no apartamento dele.', 'L: ...não que eu esteja reclamando.'], null, () => H.ganhar('casa'));
       } else UI.banner(H.itens.length + ' de 5', 'coisas do João achadas', 1.6);
     });
   };
@@ -137,7 +137,7 @@ const HIST = (() => {
   H.fogao = () => {
     if (!H.tem('casa')) { UI.falas(['O fogão.']); return; }
     if (H.tem('hamburguer')) { denovo(['O fogão.', 'Ainda tem molho grudado no teto desde aquele dia. Não pergunta.'], null, 'hamburguer'); return; }
-    UI.falas(['L: Esse fogão já viu de tudo. Principalmente aquele dia do hambúrguer...', '~ lembrança ~', 'J: E se a gente fizesse hambúrguer em casa?', 'L: Com um litro de molho?', 'J: Com dois. E eu corto a cebola.', 'L: Você vai chorar.', 'J: Vou chorar com dignidade.'], null, () => MINI.jogar('hamburguer', ok => { if (ok) H.ganhar('hamburguer'); }));
+    UI.falas(['L: Esse fogão já viu de tudo. Principalmente aquele dia do hambúrguer...', '~ lembrança ~', 'J: E se a gente fizesse hambúrguer em casa?', 'L: Com um litro de molho?', 'J: Com dois. E eu corto a cebola.', 'L: Você vai chorar.', 'J: Não vou negar...'], null, () => MINI.jogar('hamburguer', ok => { if (ok) H.ganhar('hamburguer'); }));
   };
 
   // ---------- caminhada ----------
@@ -176,7 +176,7 @@ const HIST = (() => {
       MINI.jogar('pombas', () => {
         const e = POMBA_RES.espantadas;
         AUDIO.sfx('telefone'); UI.banner('Ligando pro João...', '', 1.6);
-        setTimeout(() => UI.falas(['J: Alô? Oi, amor, tô no meio do trabalho aqui...', 'L: UMA POMBA ME ATACOU, JOÃO!', 'J: Uma... pomba?', e > 5 ? 'L: Eu espantei ' + e + ' pombas sozinha! E aí veio a CHEFE delas!' : 'L: Ela veio DIRETO em mim! Do nada!', 'L: E VOCÊ NÃO TAVA AQUI PRA ME SALVAR!', 'J: Mas amor, eu tô trabalhando...', 'L: NÃO INTERESSA!', 'J: ...desculpa, amor. Da próxima vez eu enfrento a pomba por você. Prometo.', 'L: Acho bom.'], null, () => {
+        setTimeout(() => UI.falas(['J: Alô? Oi, amor, tô no meio do trabalho aqui...', 'L: UMA POMBA ME ATACOU, AMOR!', 'J: Uma... pomba?', e > 5 ? 'L: Eu espantei ' + e + ' pombas sozinha! E aí veio a CHEFE delas!' : 'L: Ela veio DIRETO em mim! Do nada!', 'L: E VOCÊ NÃO TAVA AQUI PRA ME SALVAR!', 'J: Mas amor, eu tô trabalhando...', 'L: NÃO INTERESSA!', 'J: ...desculpa, amor. Da próxima vez eu enfrento a pomba por você. Prometo.', 'L: Acho bom.'], null, () => {
           POMBA_RES.manter = false;
           UI.lembranca(false, () => UI.falas(['Hahahaha! Pobre rapaz! Brigou com ele por causa de uma pomba!', 'L: Ele tinha que estar lá. Simples assim.'], cida, () => H.ganhar('pomba')));
         }), 1700);
@@ -187,7 +187,7 @@ const HIST = (() => {
   // ---------- cores (loja) ----------
   H.tanaka = () => {
     if (H.tem('cores')) { UI.falas(['Arigatou! Manda um abraço pro rapaz de óculos.', 'Ele vem aqui toda semana comprar coisa da cor que você escolhe.'], npcAtual()); return; }
-    UI.falas(['Irasshaimase! Bem-vinda!', 'Você é a moça da brincadeira das cores, né? Lembro de vocês dois!', 'Quer jogar de novo? Gira a roleta ali do lado!'], npcAtual());
+    UI.falas(['Irasshaimase! Bem-vinda!', 'Você é a moça q tava aqui aquele dia com o rapaz, né? Lembro de vocês dois!', 'Vcs tinham q escolher um presente com base em cor né? Gira a roleta ali do lado pra lembrar!'], npcAtual());
   };
   H.roleta = () => {
     if (H.tem('cores') || H.f.kitty) { denovo(['A roleta dos presentes.', 'Preto, vermelho, verde, azul e branco. Mais uma rodada?'], null, 'cores'); return; }

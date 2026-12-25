@@ -2125,7 +2125,10 @@ const MINI = (() => {
     const cena = { t: 0, scroll: 0, usaStick: false };
     const w = Math.min(N.W - 24, 200);
     const linhas = []; CONTEUDO.cartaFinal.forEach((p, i) => { FONTE.quebrar(p, w - 24).forEach(l => linhas.push(l)); linhas.push(''); });
-    cena.update = dt => { cena.t += dt; const maxS = Math.max(0, linhas.length * 11 + 60 - (N.H - 80)); if (ENT.toque.down) cena.scroll = clamp(cena.scroll + (cena.ly != null ? cena.ly - ENT.toque.y : 0), 0, maxS); cena.ly = ENT.toque.down ? ENT.toque.y : null; cena.scroll = clamp(cena.scroll + ENT.dy * 60 * dt, 0, maxS); if (cena.t > 2 && (ENT.acao() || (ENT.toque.solto && Math.abs(ENT.toque.y - ENT.toque.oy) < 4 && ENT.toque.y > N.H - 40))) { trocarCena(CENA_MUNDO); setTimeout(cb, 400); } };
+    const foto = CONTEUDO.fotoCarta ? new Image() : null, pw = w - 44, ph = Math.round(pw * .82) + 22;
+    if (foto) { foto.onerror = () => { cena.semFoto = true; }; foto.src = CONTEUDO.fotoCarta + '?v=' + Date.now(); }
+    const topo = () => foto && !cena.semFoto ? ph + 14 : 0;
+    cena.update = dt => { cena.t += dt; const maxS = Math.max(0, topo() + linhas.length * 11 + 60 - (N.H - 80)); if (ENT.toque.down) cena.scroll = clamp(cena.scroll + (cena.ly != null ? cena.ly - ENT.toque.y : 0), 0, maxS); cena.ly = ENT.toque.down ? ENT.toque.y : null; cena.scroll = clamp(cena.scroll + ENT.dy * 60 * dt, 0, maxS); if (cena.t > 2 && (ENT.acao() || (ENT.toque.solto && Math.abs(ENT.toque.y - ENT.toque.oy) < 4 && ENT.toque.y > N.H - 40))) { trocarCena(CENA_MUNDO); setTimeout(cb, 400); } };
     cena.draw = ctx => {
       ceu(ctx, '#f28c38', '#ffd8a0');
       for (let i = 0; i < 20; i++) { const k = (N.t * .1 + i * .05) % 1; ctx.drawImage(ICONE.coracao, (i * 47) % N.W, Math.round(N.H - k * (N.H + 20))); }
@@ -2136,7 +2139,15 @@ const MINI = (() => {
       for (let yy = y + 20; yy < y + N.H - 72; yy += 11) ctx.r(x + 6, yy + 8, w - 12, 1, '#f0d8d0');
       ctx.r(x + 14, y, 1, N.H - 72, '#f0b0b8');
       ctx.save(); ctx.beginPath(); ctx.rect(x, y + 4, w, N.H - 80); ctx.clip();
-      linhas.forEach((l, i) => FONTE.txt(ctx, l, x + 18, y + 12 + i * 11 - cena.scroll, i === 0 ? '#c4304a' : '#3a1f2a'));
+      if (topo()) {
+        const fx = x + 22, fy = y + 14 - cena.scroll, iw = pw - 10, ih = ph - 22;
+        ctx.r(fx + 2, fy + 2, pw, ph, 'rgba(58,31,42,.18)'); ctx.r(fx - 1, fy - 1, pw + 2, ph + 2, '#d8c0b0'); ctx.r(fx, fy, pw, ph, '#ffffff');
+        ctx.r(fx + 5, fy + 5, iw, ih, '#e8dcd0');
+        if (foto.complete && foto.naturalWidth) { const r = Math.max(iw / foto.naturalWidth, ih / foto.naturalHeight), dw = foto.naturalWidth * r, dh = foto.naturalHeight * r; ctx.save(); ctx.beginPath(); ctx.rect(fx + 5, fy + 5, iw, ih); ctx.clip(); ctx.drawImage(foto, fx + 5 + (iw - dw) / 2, fy + 5 + (ih - dh) / 2, dw, dh); ctx.restore(); }
+        ctx.drawImage(ICONE.coracao, fx + (pw >> 1) - 4, fy + ph - 13);
+        ctx.r(fx + (pw >> 1) - 10, fy - 4, 20, 7, 'rgba(255,214,150,.85)');
+      }
+      linhas.forEach((l, i) => FONTE.txt(ctx, l, x + 18, y + 12 + topo() + i * 11 - cena.scroll, i === 0 ? '#c4304a' : '#3a1f2a'));
       ctx.restore();
       ctx.drawImage(ICONE.coracaoG, x + w - 22, y + 6);
       ctx.restore();
