@@ -30,12 +30,12 @@ const MINI = (() => {
     cena.usaStick = !!cena.g.usaStick;
     cena.update = dt => {
       const g = cena.g; cena.t += dt;
-      if (cena.fase === 'intro') { if (cena.t > .5 && (toque() || ENT.acao())) { cena.fase = 'jogo'; cena.t = 0; AUDIO.sfx('ok'); if (!g.iniciado) comEscala(g.s, () => g.iniciar && g.iniciar()); g.iniciado = true; AUDIO.musica(g.musica || 'mini'); } return; }
+      if (cena.fase === 'intro') { if (cena.t > .5 && (toque() || ENT.acao())) { cena.fase = 'jogo'; cena.t = 0; AUDIO.sfx('ok'); document.body.classList.toggle('cores-vivas', !!g.semSepia); if (!g.iniciado) comEscala(g.s, () => g.iniciar && g.iniciar()); g.iniciado = true; AUDIO.musica(g.musica || 'mini'); } return; }
       if (cena.fase === 'jogo') { comEscala(g.s, () => { g.update(dt); PART.update(dt); }); if (g.acabou) { cena.fase = 'fim'; cena.t = 0; AUDIO.sfx(g.ok !== false ? 'fanfarra' : 'erro'); } return; }
       comEscala(g.s, () => PART.update(dt));
       if (cena.fase === 'fim' && cena.t > .8 && (toque() || ENT.acao())) {
         if (g.ok === false && g.repetir !== false) { cena.g = novo(); cena.fase = 'intro'; cena.t = .4; PART.lista = []; AUDIO.sfx('ok'); return; }
-        AUDIO.sfx('ok'); PART.lista = [];
+        AUDIO.sfx('ok'); PART.lista = []; document.body.classList.remove('cores-vivas');
         trocarCena(CENA_MUNDO); setTimeout(() => { AUDIO.musicaMapa(MUNDO.M.id, MUNDO.hora); cb && cb(g.ok !== false); }, 380);
       }
     };
@@ -1089,7 +1089,7 @@ const MINI = (() => {
     ];
     const SEG = Math.PI * 2 / 6, TEMPO = 7;
     const foto = new Image(); foto.onerror = () => { foto.onerror = null; foto.src = 'fotos/1.jpg'; }; foto.src = 'fotos/quadro.jpg';
-    const g = { titulo: 'A roleta dos presentes', dica: 'A roleta sorteia uma cor. Ache na prateleira o presente daquela cor antes do tempo acabar. Primeiro a Larissa escolhe, depois o João!', vez: 0, fase: 'gira', t: 0, itens: [], erros: 0, perdeu: 0, giro: 0, musica: 'loja' };
+    const g = { titulo: 'A roleta dos presentes', semSepia: true, dica: 'A roleta sorteia uma cor. Ache na prateleira o presente daquela cor antes do tempo acabar. Primeiro a Larissa escolhe, depois o João!', vez: 0, fase: 'gira', t: 0, itens: [], erros: 0, perdeu: 0, giro: 0, musica: 'loja' };
     const V = () => VEZ[g.vez];
     function novaVez() {
       const v = V(); g.fase = 'gira'; g.t = 0; g.g0 = g.giro; g.linha = 0;

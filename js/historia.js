@@ -191,7 +191,7 @@ const HIST = (() => {
   };
   H.roleta = () => {
     if (H.tem('cores') || H.f.kitty) { denovo(['A roleta dos presentes.', 'Preto, vermelho, verde, azul e branco. Mais uma rodada?'], null, 'cores'); return; }
-    UI.falas(['L: A roleta dos presentes...', '~ lembrança ~', 'J: A roleta escolhe uma cor e a gente dá um presente daquela cor pro outro.', 'L: Combinado. Mas nada de exagero, hein?', 'J: Claro. Imagina.'], null, () => MINI.jogar('cores', () => UI.lembranca(false, () => UI.falas(['L: "Nada de exagero".', 'L: Ela é do meu tamanho, João. E agora eu levo ela pra casa como?'], null, () => H.pegarKitty()))));
+    UI.falas(['L: A roleta dos presentes...', '~ lembrança ~', 'J: A roleta escolhe uma cor e a gente dá um presente daquela cor pro outro.', 'L: Combinado.', 'J: Claro. Imagina.'], null, () => MINI.jogar('cores', () => UI.lembranca(false, () => UI.falas(['L: Combinado então', 'L: Ela é do meu tamanho, João. E agora eu levo ela pra casa como?'], null, () => H.pegarKitty()))));
   };
   // a Kitty gigante: pegar na loja, carregar e soltar no quarto
   const KP = { w: 58, h: 60, kdx: 9.4, ldx: -19.4 };

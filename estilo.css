@@ -2,6 +2,8 @@ html, body { margin: 0; padding: 0; background: #1a1838; overflow: hidden; heigh
 #tela { position: fixed; left: 0; top: 0; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
 #tela { transition: filter .6s ease-out; }
 body.flashback #tela { filter: sepia(.75) saturate(.9) brightness(1.03); }
+body.flashback.cores-vivas #tela { filter: none; }
+body.cores-vivas #vinheta { opacity: .5; }
 #vinheta { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease-out; background: radial-gradient(ellipse at center, transparent 55%, rgba(60,30,10,.55) 100%); }
 body.flashback #vinheta { opacity: 1; }
 #foto { position: fixed; display: none; object-fit: cover; opacity: 0; pointer-events: none; image-rendering: auto; }
