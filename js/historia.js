@@ -236,8 +236,8 @@ const HIST = (() => {
     UI.falas(['Roda-gigante! A cabine rosa tá reservada pra você. O rapaz de óculos pagou adiantado.', 'L: Ele morre de medo de altura... e mesmo assim balançou a cabine inteira.', '~ lembrança ~', 'J: Eu balanço com cuidado. Prometo.', 'L: Não promete o que você não vai cumprir.'], { nome: 'Toninho', id: 'parque' }, () => MINI.jogar('roda', ok => { if (ok) H.ganhar('roda'); }));
   };
   H.latas = () => {
-    if (H.tem('kuromi')) { denovo(['Barraca das latas.', H.f.kuromi === 'carregando' ? 'L: Essa aqui já tá no meu colo.' : 'L: A Kuromi já foi. Tá lá na minha cama.'], null, 'latas'); return; }
-    UI.falas(['Derruba as latas e leva uma pelúcia!', 'L: Olha... uma Kuromi.', 'L: Foi o primeiro bichinho que ele me deu.', '~ lembrança ~', 'J: Deixa comigo. Essa é sua.'], { nome: 'Barraqueira', id: 'moca' }, () => MINI.jogar('latas', ok => { if (ok) pegarKuromi(); }));
+    if (H.tem('kuromi')) { denovo(['Barraca das latas.', H.f.kuromi === 'carregando' ? 'L: Essa aqui já tá no meu colo.' : 'L: A Jade já foi. Tá lá na minha cama.'], null, 'latas'); return; }
+    UI.falas(['Derruba as latas e leva uma pelúcia!', 'L: Olha... uma Kuromi.', 'L: Foi aqui que a gente pegou a nossa filha.', '~ lembrança ~', 'J: Deixa comigo. Essa é sua.'], { nome: 'Barraqueira', id: 'moca' }, () => MINI.jogar('latas', ok => { if (ok) pegarKuromi(); }));
   };
   // a Kuromi: pega na barraca, anda com ela no colo e deixa na cama antes do rodeio
   const KQ = { w: 55, h: 50, cx: 17.5 };
@@ -252,10 +252,10 @@ const HIST = (() => {
     function fim() {
       MUNDO.cutscene = null; p.oculto = false; p.id = 'larissaKuromi'; p.folha = PERS.de('larissaKuromi'); p.dir = 'baixo';
       H.f.kuromi = 'carregando'; H.salvar();
-      UI.falas(['L: Oi, Kuromi. Você vem comigo.'], null, () => { H.ganhar('kuromi'); });
+      UI.falas(['L: Oi, Jade. Você vem comigo.'], null, () => { H.ganhar('kuromi'); });
     }
   }
-  H.avisoKuromi = () => { if (H.f.kuromi === 'carregando' && H.tem('roda') && H.tem('kuromi') && !H.f.avisoKuromi) { H.f.avisoKuromi = true; UI.falas(['L: Pronto, o parque tá feito.', 'L: Vou deixar a Kuromi em casa. Na minha cama, que é o lugar dela.']); } };
+  H.avisoKuromi = () => { if (H.f.kuromi === 'carregando' && H.tem('roda') && H.tem('kuromi') && !H.f.avisoKuromi) { H.f.avisoKuromi = true; UI.falas(['L: Pronto, o parque tá feito.', 'L: Vou deixar a Jade em casa. Na minha cama, que é o lugar dela.']); } };
   H.colocarKuromi = () => {
     const cama = MUNDO.objs.find(o => o.op.id === 'cama'); if (!cama || MUNDO.cutscene) return;
     const p = P();
@@ -267,7 +267,7 @@ const HIST = (() => {
         if (i >= passos.length) {
           kuromiQ = null; MUNDO.cutscene = null; p.oculto = false; p.id = 'larissa'; p.folha = PERS.de('larissa'); p.dir = 'baixo';
           H.f.kuromi = 'casa'; H.salvar(); UI.objetivo(H.objetivo());
-          UI.falas(['L: Pronto, Kuromi. Cuida da cama pra mim.', H.rodeioAberto() ? 'L: Agora sim... bora pro rodeio.' : !H.tem('mirante') ? 'L: E já escureceu... o mirante aqui do lado deve ter aberto.' : 'L: Agora falta pouco pro rodeio.']);
+          UI.falas(['L: Pronto, Jade. Cuida da cama pra mim.', H.rodeioAberto() ? 'L: Agora sim... bora pro rodeio.' : !H.tem('mirante') ? 'L: E já escureceu... o mirante aqui do lado deve ter aberto.' : 'L: Agora falta pouco pro rodeio.']);
           return;
         }
         const [q, ms] = passos[i++]; kuromiQ = q;
@@ -289,15 +289,15 @@ const HIST = (() => {
 
   // ---------- rodeio ----------
   H.rodeioAberto = () => n() >= CONTEUDO.memorias.length - 1;
-  H.rodeioFechado = () => H.rodeioAberto() && H.f.kuromi === 'carregando' ? UI.falas(['L: Calma... primeiro deixar a Kuromi em casa.', 'L: Ela merece a minha cama, não um rodeio.']) : UI.falas(['L: O rodeio é a última parada. É lá que a gente virou a noite.', 'L: Falta achar ' + (CONTEUDO.memorias.length - 1 - n()) + ' lembrança(s) antes.']);
+  H.rodeioFechado = () => H.rodeioAberto() && H.f.kuromi === 'carregando' ? UI.falas(['L: Calma... primeiro deixar a Jade em casa.', 'L: Ela merece a minha cama, não um rodeio.']) : UI.falas(['L: O rodeio é a última parada. É lá que a gente virou a noite.', 'L: Falta achar ' + (CONTEUDO.memorias.length - 1 - n()) + ' lembrança(s) antes.']);
   H.falaPlacaRodeio = () => H.rodeioAberto() ? ['RODEIO >', 'Siga a estrada pra direita.'] : ['RODEIO >', 'Uma placa escrita à mão: "abre quando a noite for longa".'];
   H.cowboy = () => {
     if (H.f.touroFeito) { denovo(['Montou bonito, hein! Quer montar de novo?'], npcAtual(), 'touro', true); return; }
-    UI.falas(['Ê, boi! Encara o touro mecânico, moça?', 'L: Encaro! Da outra vez o João segurou minhas coisas e torceu feito louco.'], npcAtual(), () => MINI.jogar('touro', ok => { H.f.touroFeito = true; H.salvar(); UI.falas([H.f.dancaFeito ? 'L: Ufa! Agora... a fogueira.' : 'L: Ufa! Agora bora dançar lá no palco.']); }));
+    UI.falas(['Ê, boi! Encara o touro mecânico, moça?', 'L: Bora!'], npcAtual(), () => MINI.jogar('touro', ok => { H.f.touroFeito = true; H.salvar(); UI.falas([H.f.dancaFeito ? 'L: Ufa! Agora... a fogueira.' : 'L: Ufa! Agora bora dançar lá no palco.']); }));
   };
   H.danca = () => {
     if (H.f.dancaFeito) { denovo(['A pista de dança.', 'L: Minhas pernas ainda tão doendo. Mais uma?'], null, 'danca', true); return; }
-    UI.falas(['A pista de dança. A sanfona já tá chorando.', 'L: O João sempre jura que não sabe dançar. E sempre dança.'], null, () => MINI.jogar('danca', ok => { H.f.dancaFeito = true; H.salvar(); UI.falas([H.f.touroFeito ? 'L: Ai, meus pés... Agora sim, a fogueira.' : 'L: Que delícia! Agora o touro mecânico.']); }));
+    UI.falas(['A pista de dança. A sanfona já tá chorando.', 'L: A gente precisa de umas aulas de dança kkkk'], null, () => MINI.jogar('danca', ok => { H.f.dancaFeito = true; H.salvar(); UI.falas([H.f.touroFeito ? 'L: Ai, meus pés... Agora sim, a fogueira.' : 'L: Que delícia! Agora o touro mecânico.']); }));
   };
   H.falaTouro = () => ['O touro mecânico.', 'Ele parece calmo. Ele não é.'];
   H.falaPastel = () => ['Pastel!', 'L: Não, obrigada.', 'L: É massa com vento dentro. O João nunca entendeu.'];
@@ -307,7 +307,7 @@ const HIST = (() => {
     virarNoite();
   };
   function virarNoite() {
-    UI.falas(['L: Foi aqui que a gente sentou aquela noite...', 'L: Conversando até não sei que horas.', '~ lembrança ~', 'J: Amor... o céu tá clareando.'], null, () => {
+    UI.falas(['L: Foi aqui que a gente virou a noite...', 'L: Dançando até n aguentar mais', '~ lembrança ~', 'J: Amor... o céu tá clareando.'], null, () => {
       MUNDO.cutscene = cenaNoite(); AUDIO.musica('noite');
     });
   }
@@ -368,9 +368,9 @@ const HIST = (() => {
         'L: Todas as ' + CONTEUDO.memorias.length + '. Você é muito bobo, sabia?',
         'J: Sei. Mas sou o seu bobo.',
         'J: Eu queria te dar um presente que não coubesse numa caixa... aí eu fiz um jogo.',
-        'L: E você ainda mora aqui, né?',
-        'J: Moro não. Só passo 7 dias por semana.',
-        'L: Vem cá, seu bobo.'
+        'L: E você ainda tá na minha casa dnv né?',
+        'J: Claro, n se livra de mim fácil não',
+        'L: Vem cá, deixa eu mexer no seu cabelo.'
       ], null, () => {
         // cafuné
         let i = 0; const x0 = j.x;

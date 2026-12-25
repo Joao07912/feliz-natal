@@ -206,6 +206,7 @@ const MUNDO = {
     this.luz(ctx, cx, cy, t);
     if (M.depois) M.depois(ctx, cx, cy, t);
     this.ambiente(ctx, t);
+    if (!this.cutscene && !UI.ocupado()) for (const s of (M.saidas || [])) if (s.seta) this.setaSaida(ctx, s, cx, cy, t);
     // indicador de interação
     if (this.alvo && !UI.ocupado() && !this.cutscene) {
       const a = this.alvo, bob = Math.round(Math.sin(t * 5));
@@ -235,6 +236,27 @@ const MUNDO = {
     }
   },
 
+  setaSaida(ctx, s, cx, cy, t) {
+    const D = { esq: [-1, 0], dir: [1, 0], cima: [0, -1], baixo: [0, 1] }[s.dir] || [0, 1];
+    const ex = (s.x + s.w / 2) * T - cx, ey = (s.y + s.h / 2) * T - cy, m = 14;
+    const dentro = ex > m && ex < N.W - m && ey > 40 && ey < N.H - 50;
+    const pulso = Math.round((Math.sin(t * 5) + 1) * 2);
+    const chevron = (x, y, d, cor) => {
+      for (let k = 0; k < 5; k++) {
+        const a = 4 - k;
+        if (d[0]) { const xx = x + d[0] * (k - 2); ctx.r(xx - 1, y - a - 1, 3, 3, cor); ctx.r(xx - 1, y + a - 1, 3, 3, cor); }
+        else { const yy = y + d[1] * (k - 2); ctx.r(x - a - 1, yy - 1, 3, 3, cor); ctx.r(x + a - 1, yy - 1, 3, 3, cor); }
+      }
+    };
+    const desenha = (x, y, rot) => {
+      x = Math.round(x); y = Math.round(y);
+      const lw = FONTE.larg(rot) + 6, lx = clamp(Math.round(x - lw / 2), 3, N.W - lw - 3), ly = y - 22;
+      ctx.r(lx - 1, ly - 1, lw + 2, 11, C.ink); ctx.r(lx, ly, lw, 9, '#ffd84a'); FONTE.txt(ctx, rot, lx + 3, ly + 1, C.ink);
+      for (let i = 0; i < 2; i++) { const o = (i * 7 + pulso) * 1; const px = x + D[0] * o, py = y + D[1] * o; chevron(px + 1, py + 1, D, C.ink); chevron(px, py, D, i ? '#ffd84a' : '#fff4c0'); }
+    };
+    if (dentro) desenha(ex - D[0] * 18, ey - D[1] * 18, s.rotulo || 'SAÍDA');
+    else desenha(clamp(ex, m + 16, N.W - m - 16), clamp(ey, 66, N.H - 70), s.rotulo || 'SAÍDA');
+  },
   // luz: escurece com a cor da hora e abre buracos em faixas ao redor das luzes
   luz(ctx, cx, cy, t) {
     const H = HORAS[this.M.horaFixa || this.hora]; if (!H.amb) return;

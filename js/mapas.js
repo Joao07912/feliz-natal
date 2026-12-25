@@ -271,7 +271,7 @@ const MAPAS = (() => {
         { id: 'tio', nome: 'Seu Zé', x: 15, y: 22, dir: 'esq', falar: ['Fogueira boa é fogueira que dura até o sol nascer.', 'Vocês dois têm cara de quem vai ficar até o fim.'] },
         { id: 'moca', nome: 'Carol', x: 8, y: 17, dir: 'baixo', passeia: 2, falar: ['O show começa já já!', 'Ou começou? Tá tão alto que eu não sei.'] }
       ],
-      saidas: [{ x: 0, y: 21, w: 1, h: 4, para: 'vila', px: 30, py: 38, dir: 'esq' }]
+      saidas: [{ x: 0, y: 21, w: 1, h: 4, para: 'vila', px: 30, py: 38, dir: 'esq', seta: true, rotulo: 'SAÍDA · VILA' }]
     };
   })();
 
